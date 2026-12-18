@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#263b32">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Becoming Years">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>The Becoming Years</title>
+<style>
+:root{--green:#263b32;--green2:#385446;--burgundy:#582e3d;--cream:#f6f0e5;--paper:#fffaf1;--gold:#bd9a58;--ink:#29251f;--muted:#776f64;--line:#e5dac8;--pink:#ead6d4}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:88px}
+header{background:linear-gradient(135deg,var(--green),#182a23);color:var(--cream);padding:calc(18px + env(safe-area-inset-top)) 20px 22px;border-bottom:4px solid var(--gold)}
+.kicker{font-size:10px;letter-spacing:2.6px;text-transform:uppercase;color:#ddc89e}h1{font-family:Georgia,serif;font-size:29px;font-weight:500;margin:7px 0 3px}.sub{color:#e8dfd0;font-size:13px}
+main{max-width:760px;margin:auto;padding:17px 15px 28px}.section{display:none}.section.active{display:block}
+h2{font:24px Georgia,serif;color:var(--burgundy);margin:5px 0 14px}h3{font:18px Georgia,serif;margin:0 0 9px;color:var(--green)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0;box-shadow:0 3px 12px #392c1b0a}
+.hero{background:var(--burgundy);color:#fff7e9;border-radius:18px;padding:19px;position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:18px;top:4px;font-size:75px;color:#ffffff18}.hero small{letter-spacing:2px;text-transform:uppercase;color:#e5c98f}.hero h2{color:#fff7e9;font-size:27px;margin:6px 0}.hero p{margin:0;color:#f0e2d6}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#fffaf1;border:1px solid var(--line);border-radius:14px;padding:13px}.stat b{display:block;font:23px Georgia;color:var(--burgundy)}.stat span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+button,.btn{border:0;border-radius:12px;background:var(--green);color:white;padding:11px 14px;font-weight:600;font-size:14px;cursor:pointer}.secondary{background:#eee5d8;color:var(--green)}.burg{background:var(--burgundy)}.small{padding:7px 10px;font-size:12px}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit;margin:5px 0 11px}textarea{min-height:82px;resize:vertical}label{display:block;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-top:8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:auto;margin:4px 0}.task.done span{text-decoration:line-through;color:#958b7d}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffaf1f2;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:var(--muted);padding:7px 4px;font-size:10px;flex:1;border-radius:9px}nav button.active{background:#e9dfd0;color:var(--burgundy)}nav .ico{display:block;font-size:19px;margin-bottom:2px}
+.monthhead{display:flex;justify-content:space-between;align-items:center}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.dayname,.datecell{text-align:center;padding:7px 0;font-size:12px}.dayname{color:var(--muted);font-weight:700}.datecell{background:white;border:1px solid var(--line);border-radius:8px;min-height:38px}.datecell.today{background:var(--green);color:white}.datecell.has{border:2px solid var(--gold)}
+.progress{height:9px;background:#e8dfd2;border-radius:20px;overflow:hidden;margin:9px 0}.progress i{display:block;height:100%;background:var(--gold);width:0}
+.muted{color:var(--muted);font-size:13px}.pill{display:inline-block;background:#efe4d7;color:var(--burgundy);padding:4px 9px;border-radius:30px;font-size:11px;font-weight:700}
+.itemline{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.itemline:last-child{border:0}
+footer{text-align:center;color:var(--muted);font:italic 12px Georgia;padding:20px}
+@media(min-width:650px){main{padding:24px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="kicker">A life in progress · 2027—2031</div><h1>The Becoming Years</h1><div class="sub">A personal planner for the woman you're becoming.</div></header>
+<main>
+<section id="home" class="section active">
+ <div class="hero"><small id="todayLabel">YOUR NEXT CHAPTER</small><h2>Build a life that feels like yours.</h2><p>Small steps. Clear intentions. A future you can see.</p></div>
+ <div class="grid">
+  <div class="stat"><b id="taskCount">0</b><span>Open priorities</span></div>
+  <div class="stat"><b id="goalCount">0</b><span>Active goals</span></div>
+  <div class="stat"><b id="savingsTotal">$0</b><span>Savings tracked</span></div>
+  <div class="stat"><b id="habitCount">0</b><span>Habits checked today</span></div>
+ </div>
+ <div class="card"><h3>Today's focus</h3><div id="todayTasks" class="muted">Add a priority in My Day to begin.</div><button class="small secondary" onclick="show('day')">Plan my day</button></div>
+ <div class="card"><h3>Five-year roadmap</h3><div class="itemline"><b>2027 · Stabilize</b><span class="pill">Build the base</span></div><div class="itemline"><b>2028 · Strengthen</b><span class="pill">Grow consistency</span></div><div class="itemline"><b>2029 · Position</b><span class="pill">Create options</span></div><div class="itemline"><b>2030 · Expand</b><span class="pill">Make room</span></div><div class="itemline"><b>2031 · Celebrate</b><span class="pill">Enjoy the life built</span></div></div>
+ <div class="card"><h3>A note to yourself</h3><p class="muted">You do not have to transform everything at once. Keep showing up for the next right step.</p></div>
+</section>
+<section id="day" class="section"><h2>My Day</h2><p class="muted">Choose what matters today. Progress over perfection.</p>
+ <div class="card"><label>Today's top priority</label><input id="priority" placeholder="What matters most today?"><label>To-do item</label><div class="row"><input id="newTask" placeholder="Add a task"><button onclick="addTask()">Add</button></div><div id="taskList"></div></div>
+ <div class="card"><h3>Daily check-in</h3><div id="habits"></div><label>How am I feeling?</label><textarea id="feeling" placeholder="A few honest words..."></textarea><button onclick="saveDay()">Save today's check-in</button></div>
+</section>
+<section id="calendar" class="section"><h2>My Calendar</h2><div class="card"><div class="monthhead"><button class="secondary small" onclick="shiftMonth(-1)">‹</button><h3 id="monthTitle"></h3><button class="secondary small" onclick="shiftMonth(1)">›</button></div><div class="calendar" id="calendarGrid"></div></div><div class="card"><h3 id="selectedDateTitle">Date notes</h3><label>Plans, appointments or reminders</label><textarea id="dateNote" placeholder="Add a note for this date..."></textarea><button onclick="saveDateNote()">Save date</button></div></section>
+<section id="goals" class="section"><h2>Goals & Vision</h2><div class="card"><h3>Add a goal</h3><label>Goal</label><input id="goalName" placeholder="e.g. Build an emergency fund"><label>Year</label><select id="goalYear"><option>2027</option><option>2028</option><option>2029</option><option>2030</option><option>2031</option></select><label>Why it matters</label><input id="goalWhy" placeholder="What will this make possible?"><button onclick="addGoal()">Add goal</button></div><div id="goalList"></div></section>
+<section id="money" class="section"><h2>My Finances</h2><div class="card"><h3>Savings tracker</h3><label>Savings goal ($)</label><input id="saveTarget" type="number" min="0" placeholder="5000"><label>Current savings ($)</label><input id="saveCurrent" type="number" min="0" placeholder="0"><button onclick="saveMoney()">Update savings</button><div class="progress"><i id="saveBar"></i></div><p class="muted" id="saveMessage">Every dollar has a direction.</p></div><div class="card"><h3>Money priorities</h3><div id="moneyItems"></div><label>Add a money priority</label><div class="row"><input id="moneyInput" placeholder="e.g. Pay down personal loan"><button onclick="addMoneyItem()">Add</button></div></div><p class="muted">This is a manual planning tool, not a bank connection or financial account.</p></section>
+<section id="family" class="section"><h2>Family & Life</h2><div class="card"><h3>Family moments to plan</h3><label>Idea or event</label><input id="familyInput" placeholder="Birthday, school event, family day..."><label>Date (optional)</label><input id="familyDate" type="date"><button onclick="addFamily()">Add to family list</button><div id="familyList"></div></div><div class="card"><h3>Life categories</h3><p class="muted">Use these as prompts for your own plans.</p><div class="itemline">Home & household <span class="pill">Create stability</span></div><div class="itemline">Career & income <span class="pill">Build options</span></div><div class="itemline">Health & wellness <span class="pill">Care for yourself</span></div><div class="itemline">Travel & memories <span class="pill">Make room for joy</span></div><div class="itemline">The girls <span class="pill">Be present</span></div></div></section>
+<section id="settings" class="section"><h2>Settings & Backup</h2><div class="card"><h3>Your planner data</h3><p class="muted">Your entries are saved in this browser on this device. Export a backup regularly. Importing a backup replaces the current planner data.</p><div class="row"><button onclick="exportData()">Export backup</button><button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button></div><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div><div class="card"><h3>Sharing this app</h3><p class="muted">Once hosted at a public HTTPS address, share that address with family so they can add it to their own home screens. Each person has separate private data in this version.</p><button class="secondary" onclick="shareApp()">Share app link</button></div><div class="card"><h3>Install on iPhone</h3><ol class="muted"><li>Open the app's HTTPS link in Safari.</li><li>Tap the Share icon.</li><li>Choose “Add to Home Screen”.</li><li>Tap Add. Open it from the new home-screen icon.</li></ol></div><div class="card"><button class="burg" onclick="resetData()">Reset all planner data</button></div></section>
+<footer>THE BECOMING YEARS · 2027—2031</footer>
+</main>
+<nav>
+<button class="active" data-page="home" onclick="show('home')"><span class="ico">⌂</span>Home</button>
+<button data-page="day" onclick="show('day')"><span class="ico">✓</span>My Day</button>
+<button data-page="calendar" onclick="show('calendar')"><span class="ico">▦</span>Calendar</button>
+<button data-page="goals" onclick="show('goals')"><span class="ico">✧</span>Goals</button>
+<button data-page="money" onclick="show('money')"><span class="ico">$</span>Money</button>
+<button data-page="family" onclick="show('family')"><span class="ico">♡</span>Family</button>
+<button data-page="settings" onclick="show('settings')"><span class="ico">⚙</span>More</button>
+</nav>
+<script>
+const KEY='becomingYearsPlannerV1';
+const blank=()=>({tasks:[],goals:[],moneyItems:[],family:[],notes:{},habits:{},days:{},savings:{target:0,current:0},priority:''});
+let data=load(), cal=new Date(), selected=new Date();
+function load(){try{return {...blank(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return blank()}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='calendar')renderCalendar();if(id==='day')renderTasks();window.scrollTo(0,0)}
+function todayKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addTask(){let v=document.getElementById('newTask').value.trim();if(!v)return;data.tasks.push({id:Date.now(),text:v,done:false,date:todayKey()});document.getElementById('newTask').value='';persist()}
+function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t)t.done=!t.done;persist()}
+function deleteTask(id){data.tasks=data.tasks.filter(x=>x.id!==id);persist()}
+function renderTasks(){let list=data.tasks.filter(t=>t.date===todayKey());document.getElementById('taskList').innerHTML=list.length?list.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><span>${esc(t.text)}</span><button class="small secondary" onclick="deleteTask(${t.id})">×</button></div>`).join(''):'<p class="muted">No tasks yet. Add one small step.</p>';document.getElementById('priority').value=data.priority||''}
+function saveDay(){data.priority=document.getElementById('priority').value;data.days[todayKey()]={feeling:document.getElementById('feeling').value};persist();alert('Your check-in is saved.')}
+const habitNames=['Drink water','Move my body','Take a mindful pause','Make progress on one priority'];
+function renderHabits(){document.getElementById('habits').innerHTML=habitNames.map((h,i)=>`<div class="task"><input type="checkbox" ${data.habits[todayKey()]?.[i]?'checked':''} onchange="setHabit(${i},this.checked)"><span>${h}</span></div>`).join('')}
+function setHabit(i,v){data.habits[todayKey()]??={};data.habits[todayKey()][i]=v;localStorage.setItem(KEY,JSON.stringify(data));render()}
+function addGoal(){let n=goalName.value.trim();if(!n)return;data.goals.push({id:Date.now(),name:n,year:goalYear.value,why:goalWhy.value,done:false});goalName.value='';goalWhy.value='';persist()}
+function toggleGoal(id){let g=data.goals.find(x=>x.id===id);g.done=!g.done;persist()}
+function delGoal(id){data.goals=data.goals.filter(x=>x.id!==id);persist()}
+function addMoneyItem(){let v=moneyInput.value.trim();if(!v)return;data.moneyItems.push({id:Date.now(),text:v,done:false});moneyInput.value='';persist()}
+function toggleMoney(id){let x=data.moneyItems.find(x=>x.id===id);x.done=!x.done;persist()}
+function addFamily(){let v=familyInput.value.trim();if(!v)return;data.family.push({id:Date.now(),text:v,date:familyDate.value});familyInput.value='';familyDate.value='';persist()}
+function delFamily(id){data.family=data.family.filter(x=>x.id!==id);persist()}
+function saveMoney(){data.savings={target:+saveTarget.value||0,current:+saveCurrent.value||0};persist()}
+function shiftMonth(n){cal.setMonth(cal.getMonth()+n);renderCalendar()}
+function renderCalendar(){let y=cal.getFullYear(),m=cal.getMonth();monthTitle.textContent=cal.toLocaleDateString(undefined,{month:'long',year:'numeric'});let first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();let out=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="dayname">${x}</div>`).join('');for(let i=0;i<first;i++)out+='<div></div>';for(let d=1;d<=days;d++){let dt=new Date(y,m,d),k=todayKey(dt),has=!!data.notes[k];out+=`<button class="datecell ${k===todayKey()?'today':''} ${has?'has':''}" onclick="pickDate('${k}')">${d}</button>`}calendarGrid.innerHTML=out;pickDate(todayKey(selected))}
+function pickDate(k){selected=new Date(k+'T12:00:00');selectedDateTitle.textContent=selected.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});dateNote.value=data.notes[k]||'';dateNote.dataset.key=k}
+function saveDateNote(){data.notes[dateNote.dataset.key]=dateNote.value;persist();renderCalendar();alert('Date saved.')}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='becoming-years-backup-'+todayKey()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{data={...blank(),...JSON.parse(r.result)};persist();alert('Backup imported.')}catch(x){alert('That backup file could not be read.')}};r.readAsText(f)}
+function resetData(){if(confirm('Delete all planner entries on this device? Export a backup first if you want to keep them.')){data=blank();persist()}}
+async function shareApp(){if(navigator.share){try{await navigator.share({title:'The Becoming Years',text:'My 2027–2031 personal planner',url:location.href})}catch(e){}}else{try{await navigator.clipboard.writeText(location.href);alert('App link copied.')}catch(e){alert('Copy this address from your browser: '+location.href)}}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let open=data.tasks.filter(t=>!t.done).length;taskCount.textContent=open;goalCount.textContent=data.goals.filter(g=>!g.done).length;savingsTotal.textContent='$'+(data.savings.current||0).toLocaleString();habitCount.textContent=Object.values(data.habits[todayKey()]||{}).filter(Boolean).length;todayLabel.textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}).toUpperCase();todayTasks.innerHTML=data.tasks.filter(t=>t.date===todayKey()).slice(0,3).map(t=>`<div class="itemline">${t.done?'✓':'○'} ${esc(t.text)}</div>`).join('')||'Add a priority in My Day to begin.';renderTasks();renderHabits();goalList.innerHTML=data.goals.map(g=>`<div class="card"><div class="row"><div><span class="pill">${g.year}</span><h3>${esc(g.name)}</h3><p class="muted">${esc(g.why||'')}</p></div><button class="small ${g.done?'secondary':''}" onclick="toggleGoal(${g.id})">${g.done?'Completed':'Mark done'}</button><button class="small secondary" onclick="delGoal(${g.id})">×</button></div></div>`).join('')||'<p class="muted">Your goals will live here.</p>';moneyItems.innerHTML=data.moneyItems.map(x=>`<div class="task ${x.done?'done':''}"><input type="checkbox" ${x.done?'checked':''} onchange="toggleMoney(${x.id})"><span>${esc(x.text)}</span></div>`).join('')||'<p class="muted">Add your next money move.</p>';familyList.innerHTML=data.family.map(x=>`<div class="itemline"><span>${esc(x.text)} <small class="muted">${x.date||''}</small></span><button class="small secondary" onclick="delFamily(${x.id})">×</button></div>`).join('')||'<p class="muted">Add birthdays, school dates and family adventures.</p>';saveTarget.value=data.savings.target||'';saveCurrent.value=data.savings.current||'';let pct=data.savings.target?Math.min(100,data.savings.current/data.savings.target*100):0;saveBar.style.width=pct+'%';saveMessage.textContent=data.savings.target?Math.round(pct)+'% of your savings goal':'Every dollar has a direction.'}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
