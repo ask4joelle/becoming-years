@@ -2,10 +2,11 @@
   "name": "The Becoming Years",
   "short_name": "Becoming",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f6f0e5",
   "theme_color": "#263b32",
-  "description": "A personal 2027\u20132031 life planner and dashboard.",
+  "description": "Your personal 2027\u20132031 life planner and dashboard.",
   "icons": [
     {
       "src": "icon-192.png",
