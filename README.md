@@ -1,28 +1,23 @@
-# The Becoming Years — iPhone planner app
+# The Becoming Years — Version 3
 
-## Included
-- Installable Progressive Web App (PWA)
-- Dashboard, daily tasks/check-in, calendar notes, goals, savings tracker, money priorities, family plans
-- Offline shell after first load
-- JSON export/import backup
+Installable mobile-first planner for the 2027–2031 roadmap.
 
-## Important privacy and sharing notes
-This starter version stores entries in the browser on the device using local storage. Sharing the hosted app URL lets others install their own copy, but it does NOT synchronize entries between people or devices. Do not enter highly sensitive information. For shared live family planning, add an authenticated cloud database before using it that way.
+## Features
+- Dashboard, daily priorities, tasks and wellness check-in.
+- Calendar date notes, five-year goals and milestones.
+- Finance command center: savings, paychecks, bills, debt balances and money priorities.
+- Wellness routine, meal notes and home reset.
+- Family events and travel wish list.
+- Multiple local profiles with separate planner data and per-profile JSON export/import.
+- Offline app shell and iPhone home-screen support.
 
-## Publish it (free option: GitHub Pages)
-1. On a computer, sign in to GitHub and create a new public repository named `becoming-years`.
-2. Unzip this folder. Upload **all five files** (`index.html`, `manifest.webmanifest`, `sw.js`, `icon-192.png`, `icon-512.png`) to the repository's root.
-3. In the repository, open **Settings → Pages**.
-4. Under Build and deployment, choose **Deploy from a branch**, select `main` and `/ (root)`, then Save.
-5. Wait for GitHub Pages to publish. Your URL will look like `https://YOUR-USERNAME.github.io/becoming-years/`.
-6. Open that URL in Safari on your iPhone. Tap Share → Add to Home Screen → Add.
-7. Share the same URL with family. They can install their own copy.
+## Privacy and storage
+Profiles are separate local data spaces in this browser on this device. They are not online accounts, do not use passwords, are not encrypted and do not synchronize between devices or people. They organize entries but are not secure access controls. Anyone with access to the same browser storage may be able to inspect the data. Do not enter bank credentials, account numbers or highly sensitive information.
 
-## Updating
-Edit and upload the changed files to the same repository. The service worker cache may take a refresh/reopen to update. Increment the cache name in `sw.js` when releasing a major update.
+Planner entries stay in browser local storage. Export backups regularly. Moving data to another device requires manually exporting and importing JSON. The public GitHub Pages site hosts app code, not planner entries.
 
-## iPhone install checklist
-- Use Safari (not an in-app browser).
-- The site must be served over HTTPS.
-- Tap the Share icon → Add to Home Screen.
-- Enable “Open as Web App” if that option appears.
+## Existing data
+On first launch, Version 3 attempts to migrate the previous planner's local data into the Joelle profile. Keep a backup before clearing browser data.
+
+## Install on iPhone
+Open the HTTPS app URL in Safari → Share → Add to Home Screen → Add. Use More → Profiles & Backup to create profiles and export backups.
