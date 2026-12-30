@@ -2,6 +2,46 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#263b32"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Becoming"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><title>The Becoming Years</title>
 <style>
 :root{--g:#263b32;--b:#582e3d;--c:#f6f0e5;--p:#fffaf1;--gold:#bd9a58;--ink:#29251f;--muted:#776f64;--line:#e5dac8}*{box-sizing:border-box}body{margin:0;background:var(--c);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:85px}header{background:linear-gradient(135deg,var(--g),#182a23);color:var(--c);padding:calc(15px + env(safe-area-inset-top)) 18px 17px;border-bottom:4px solid var(--gold);position:sticky;top:0;z-index:4}.head{display:flex;justify-content:space-between;align-items:center}.k{font-size:9px;letter-spacing:2.3px;color:#ddc89e;text-transform:uppercase}h1{font:26px Georgia;margin:5px 0}.profile{background:#ffffff18;color:white;border:1px solid #ffffff55;border-radius:22px;padding:8px;font-size:12px}main{max-width:760px;margin:auto;padding:16px 14px}.page{display:none}.page.active{display:block}h2{font:25px Georgia;color:var(--b);margin:5px 0 12px}h3{font:18px Georgia;color:var(--g);margin:0 0 9px}.card{background:var(--p);border:1px solid var(--line);border-radius:15px;padding:14px;margin:11px 0}.hero{background:linear-gradient(120deg,var(--b),#704653);color:#fff7e9;padding:18px;border-radius:17px}.hero small{color:#e5c98f;letter-spacing:2px}.hero h2{color:white;margin:5px 0}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:var(--p);border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;color:var(--b);font:23px Georgia}.stat span{font-size:10px;color:var(--muted);text-transform:uppercase}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}button{border:0;border-radius:10px;background:var(--g);color:white;padding:10px 12px;font-weight:650;font-size:13px}.secondary{background:#eee5d8;color:var(--g)}.burg{background:var(--b)}.tiny{padding:6px 9px;font-size:11px}input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font:inherit;margin:5px 0 10px}textarea{min-height:70px}label{display:block;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.7px;text-transform:uppercase;margin-top:6px}.line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.line:last-child{border:0}.pill{background:#efe4d7;color:var(--b);border-radius:20px;padding:4px 8px;font-size:10px}.task{display:flex;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.task input{width:auto;margin:0}.done span{text-decoration:line-through;color:#958b7d}.muted{color:var(--muted);font-size:13px}.bar{height:8px;background:#e8dfd2;border-radius:20px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--gold)}.notice{background:#f1e8dc;padding:10px;border-radius:9px;font-size:12px;color:#665747}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}nav{position:fixed;bottom:0;left:0;right:0;background:#fffaf1f2;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;overflow:auto;padding:7px 2px calc(7px + env(safe-area-inset-bottom));z-index:5}nav button{background:transparent;color:var(--muted);font-size:9px;min-width:48px;flex:1;padding:6px 3px}nav button.active{background:#e9dfd0;color:var(--b)}nav i{display:block;font-style:normal;font-size:17px}@media(min-width:650px){main{padding:24px}.grid{grid-template-columns:repeat(4,1fr)}}
+
+/* Y2K dollhouse refresh — playful, polished, and readable */
+:root{--g:#4a283d;--b:#8d3157;--c:#fff0f5;--p:#fffafd;--gold:#c99a48;--ink:#352331;--muted:#876f7d;--line:#f0cddd;--pink:#f5a9c7;--hot:#e85b99;--choc:#51313e}
+body{background:radial-gradient(ellipse at 8% 8%,#ffe0ed 0,transparent 32%),radial-gradient(ellipse at 92% 26%,#f8d7e6 0,transparent 28%),linear-gradient(145deg,#fff5f8,#f8eaf1 58%,#fff8f0);font-family:ui-rounded,"Avenir Next",Avenir,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(115deg,#54283f 0%,#853453 55%,#a84a70 100%);border-bottom:3px solid #e9b9cb;box-shadow:0 5px 18px #71344b30}
+header:after{content:"✧  ♡  ✦";display:block;text-align:right;color:#ffdce9;letter-spacing:7px;font-size:12px;margin-top:5px;opacity:.9}
+.k{color:#ffd7e5;font-weight:800;letter-spacing:2.8px}
+h1{font-family:Georgia,serif;font-style:italic;font-weight:700;letter-spacing:-.7px;text-shadow:1px 2px 0 #321b2b}
+.profile{background:#fff1f7;color:#71304d;border:1px solid #ffd6e5;box-shadow:0 3px 9px #321b2b30}
+main{padding-top:20px}
+h2{font-family:Georgia,serif;font-style:italic;color:#8d3157}
+h3{font-family:Georgia,serif;color:#54283f}
+.card,.stat{background:linear-gradient(145deg,#fffdfd,#fff7fa);border:1px solid #efc9d9;border-radius:21px;box-shadow:0 7px 20px #8d315710, inset 0 1px 0 #fff;position:relative}
+.card{padding:16px;margin:13px 0}
+.card:before{content:"✧";position:absolute;right:14px;top:9px;color:#e8a5bf;font-size:14px;pointer-events:none}
+.hero{background:linear-gradient(125deg,#8b3158,#c45d88 62%,#e48cac);border:1px solid #f5c4d6;border-radius:24px;box-shadow:0 12px 25px #8d31572b;position:relative;overflow:hidden;padding:21px}
+.hero:after{content:"♡  ✦  ♡";position:absolute;right:13px;bottom:10px;color:#ffe5ef;font-size:22px;letter-spacing:4px;opacity:.85}
+.hero small{color:#ffe0eb;font-weight:800}
+.hero h2{font-family:Georgia,serif;font-style:italic;font-size:28px;color:white;max-width:85%;text-shadow:0 2px 5px #57233d55}
+.stat{border-radius:17px;padding:14px}
+.stat b{font-family:Georgia,serif;color:#a53c68}
+.stat span{color:#977383;font-weight:800;letter-spacing:1px}
+button{background:linear-gradient(135deg,#a53e6a,#d45c91);border:1px solid #b34d78;box-shadow:0 3px 0 #78304f,0 6px 12px #a53e6a20;border-radius:13px;transition:transform .15s ease,filter .15s ease}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 #78304f}
+.secondary{background:linear-gradient(135deg,#fbe5ee,#f5d4e2);border:1px solid #edbfd1;color:#78304f;box-shadow:0 3px 0 #e8bfd0}
+.burg{background:linear-gradient(135deg,#54283f,#8d3157)}
+input,textarea,select{border:1.5px solid #edc7d7;border-radius:13px;background:#fffdfd;box-shadow:inset 0 2px 4px #8d31570a}
+input:focus,textarea:focus,select:focus{outline:2px solid #ee9fbd;outline-offset:1px}
+label{color:#986b80;font-weight:850;letter-spacing:1px}
+.pill{background:#f9e1eb;color:#8d3157;border:1px solid #f0c5d7;font-weight:750}
+.notice{background:#fff0d8;border:1px dashed #d6a65e;color:#715438;border-radius:14px}
+.bar{background:#f5dce7;border:1px solid #efc7d8}.bar i{background:linear-gradient(90deg,#d84f8b,#ed9bb9,#c99a48)}
+nav{background:#fff8fbf2;border-top:1px solid #ecc7d7;box-shadow:0 -7px 22px #77354b12}
+nav button{box-shadow:none;border:1px solid transparent;border-radius:13px;color:#997889;font-weight:800}
+nav button.active{background:linear-gradient(135deg,#f9dce8,#fcecf2);border-color:#edc0d2;color:#8d3157;box-shadow:inset 0 -2px 0 #d77da2}
+.task{border-bottom:1px dashed #efd3df}
+.task input{accent-color:#c44f83}
+.line{border-bottom:1px dashed #efd3df}
+@media(min-width:650px){main{padding-top:28px}.hero{padding:27px}.card{padding:20px}}
+
 </style></head><body>
 <header><div class="head"><div><div class="k">A life in progress · 2027—2031</div><h1>The Becoming Years</h1></div><button class="profile" id="profileBtn" onclick="show('settings')">Joelle ▾</button></div></header><main>
 <section id="home" class="page active"><div class="hero"><small id="today"></small><h2>Build a life that feels like yours.</h2><div>Small steps. Clear intentions. A future you can see.</div></div><div class="grid" style="margin-top:10px"><div class="stat"><b id="openCount">0</b><span>Open priorities</span></div><div class="stat"><b id="goalCount">0</b><span>Goals in progress</span></div><div class="stat"><b id="savedCount">$0</b><span>Savings tracked</span></div><div class="stat"><b id="dueCount">0</b><span>Unpaid bills</span></div></div><div class="card"><h3>Today's focus</h3><div id="homeTasks" class="muted"></div><button class="secondary tiny" onclick="show('day')">Plan my day</button></div><div class="card"><h3>Five-year roadmap</h3><div class="line"><b>2027 · Stabilize</b><span class="pill">Build the base</span></div><div class="line"><b>2028 · Strengthen</b><span class="pill">Grow consistency</span></div><div class="line"><b>2029 · Position</b><span class="pill">Create options</span></div><div class="line"><b>2030 · Expand</b><span class="pill">Make room</span></div><div class="line"><b>2031 · Celebrate</b><span class="pill">Enjoy what you've built</span></div></div></section>
